@@ -1,6 +1,8 @@
 app: putty
 app: citrix_desktop_mac
 -
+settings():
+    user.selected_text_timeout = 0.5
 
 session menu: user.putty_menu()
 

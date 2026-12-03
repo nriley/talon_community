@@ -65,6 +65,9 @@ class Actions:
     def putty_syscommand(wParam: int, lParam: int | None):
         """Send a WM_SYSCOMMAND to the frontmost PuTTY window"""
 
+    def putty_session_contents() -> str:
+        """Return the PuTTY session contents"""
+
 
 @ctx.action_class("user")
 class UserActions:
@@ -84,6 +87,16 @@ class UserActions:
         if lParam is None:
             lParam = 0
         ctypes.windll.user32.PostMessageA(hwnd, WM_SYSCOMMAND, wParam, lParam)
+
+    def putty_session_contents():
+        timeout = settings.get("user.selected_text_timeout")
+        with clip.capture(timeout) as s:
+            actions.user.putty_menu("o")
+            actions.sleep(1)
+        try:
+            return s.text()
+        except clip.NoChange:
+            return ""
 
 
 @ctx_configuration.action_class("user")
