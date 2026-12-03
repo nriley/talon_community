@@ -2,31 +2,27 @@ app: putty
 app: citrix_desktop_mac
 -
 
-session menu: user.putty_open_menu()
+session menu: user.putty_menu()
 
 session new:
-    user.putty_open_menu()
-    insert("w")
+    user.putty_menu("w")
 
 session (duplicate | dupe):
-    user.putty_open_menu()
-    insert("d")
+    user.putty_menu("d")
 
 session saved:
-    user.putty_open_menu()
-    insert("v")
+    user.putty_menu("v")
+
+session reset:
+    user.putty_menu("t")
 
 session clear:
-    user.putty_open_menu()
-    insert("t")
+    user.putty_menu("t")
     sleep(200ms)
-    user.putty_open_menu()
-    insert("l")
+    user.putty_menu("l")
 
 session copy:
-    user.putty_open_menu()
-    insert("o")
+    user.putty_menu("o")
 
 session restart:
-    user.putty_open_menu()
-    insert("r")
+    user.putty_menu("r")
