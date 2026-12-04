@@ -47,10 +47,6 @@ SHORTCUT_COMMAND = dict(  # noqa: C408
 @ctx.action_class("edit")
 class EditActions:
     def paste():
-        if app.platform == "windows":
-            actions.user.putty_syscommand(0x190)  # IDM_PASTE
-            return
-
         actions.key("shift-insert")
 
 
