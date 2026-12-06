@@ -71,7 +71,7 @@ old_symbols = [
     Symbol("°", ["degree sign"], ["degree", "degrees"]),
     Symbol("&", ["ampersand"]),
     Symbol("-", ["hyphen"], ["minus", "dash"]),
-    Symbol("–", ["en dash", "nut dash"]),
+    Symbol("–", ["en dash", "end dash", "nut dash"]),
     Symbol("—", ["em dash", "mutton dash"]),
     Symbol("=", None, ["equals"]),
     Symbol("+", None, ["plus"]),
