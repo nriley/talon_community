@@ -66,19 +66,15 @@ class AppActions:
 @ctx.action_class("edit")
 class EditActions:
     def copy():
-        serial_start = clip.serial()
         for _attempt in range(10):
             actions.key("cmd-c")
-            actions.sleep("100ms")
-            if clip.serial() != serial_start:
+            if clip.await_change(0.1) is not None:
                 return
 
     def cut():
-        serial_start = clip.serial()
         for _attempt in range(10):
             actions.key("cmd-x")
-            actions.sleep("100ms")
-            if clip.serial() != serial_start:
+            if clip.await_change(0.1) is not None:
                 return
 
     def select_line(n=None):
