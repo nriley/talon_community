@@ -1,0 +1,88 @@
+# Zoom
+zoom in: edit.zoom_in()
+zoom out: edit.zoom_out()
+zoom reset: edit.zoom_reset()
+
+# Searching
+hunt this: edit.find()
+^hunt this <user.text>$: edit.find(text)
+
+hunt next: edit.find_next()
+hunt previous: edit.find_previous()
+
+# Navigation
+
+# The reason for these spoken forms is that "page up" and "page down" are globally defined as keys.
+scroll up: edit.page_up()
+scroll down: edit.page_down()
+
+go west: edit.word_left()
+go east: edit.word_right()
+
+go line start | head: edit.line_start()
+go line end | tail: edit.line_end()
+
+go paragraph start: edit.paragraph_start()
+go paragraph end: edit.paragraph_end()
+
+go way left:
+    edit.line_start()
+    edit.line_start()
+go way right: edit.line_end()
+go way up: edit.file_start()
+go way down: edit.file_end()
+
+go top: edit.file_start()
+go bottom: edit.file_end()
+
+go page up: edit.page_up()
+go page down: edit.page_down()
+
+# Indentation
+indent [more]: edit.indent_more()
+indent less | out dent: edit.indent_less()
+
+# Copy
+copy that: edit.copy()
+
+# Cut
+cut that: edit.cut()
+
+# Paste
+(pace | pist | paste) (that | it): edit.paste()
+(pace | pist | paste) enter:
+    edit.paste()
+    key(enter)
+(pace | pist | paste) match: edit.paste_match_style()
+
+# Duplication
+clone that: edit.selection_clone()
+clone line: edit.line_clone()
+
+# Insert new line
+insert up: edit.line_insert_up()
+insert down | slap: edit.line_insert_down()
+
+new paragraph:
+    edit.line_end()
+    key(enter:2)
+
+# Insert padding with optional symbols
+padding: user.insert_between(" ", " ")
+pad <user.symbol_key>+:
+    insert(" ")
+    user.insert_many(symbol_key_list)
+    insert(" ")
+
+# Undo/redo
+nope | undo that: edit.undo()
+redo that: edit.redo()
+
+# Open
+file open: user.file_open()
+
+# Save
+file save: edit.save()
+file save all: edit.save_all()
+
+[go] line mid: user.line_middle()
