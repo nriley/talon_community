@@ -1,4 +1,4 @@
-from talon import Module, actions
+from talon import Module, actions, app
 
 from ...core.gui.gui import create_italic_text, open_gui
 from ...core.user_settings import track_csv_rows
